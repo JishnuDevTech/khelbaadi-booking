@@ -1,22 +1,29 @@
-# Bug log
+# Task 2: Booking Engine Bug Fixes
 
-Write one row per bug you fixed. A "bug" is one root cause; one complaint can point to two bugs,
-and two complaints can point to the same bug.
+Tests before: 22 pass, 17 fail. Tests after: 25 pass, 14 fail.
 
-| # | Complaint(s) | Symptom (what people saw) | Root cause (file, function, why it was wrong) | Fix | Test that proves it |
-| --- | --- | --- | --- | --- | --- |
-| 1 | C? | | | | `test/...test.js`: "test name" |
-| 2 | | | | | |
+## C2: Missing 11 pm slot
+- **Customer saw:** no 11 pm slot at Vijay Nagar on Saturday.
+- **Cause:** `openHours` in `src/slots.js` ignored the Friday/Saturday late closing time (`lateClose`).
+- **Change:** use the late closing time on those days.
 
-## The migration I added
+![Before](screenshots/before-c2.png)
+![After](screenshots/after-c2.png)
 
-File name, what it creates, and why a check in JavaScript alone could not stop double bookings.
+## C3: Wrong price at 5 pm
+- **Customer saw:** a Thursday 5 pm game charged Rs 800 instead of Rs 1,400.
+- **Cause:** `priceFor` in `src/pricing.js` used `hour > 17`, which left out 5 pm.
+- **Change:** use `hour >= 17`.
 
-## Replay results
+![Before](screenshots/before-c3.png)
+![After](screenshots/after-c3.png)
 
-- Self-check day 2026-11-28: paste the last line printed by `npm run replay -- data/replay-2026-11-28.jsonl`.
-- Proof day 2026-12-05: paste the `fingerprint` line.
+## C5: +91 phone number rejected
+- **Customer saw:** "Please give a valid 10-digit Indian mobile number" for a +91 number.
+- **Cause:** `normalisePhone` in `src/phone.js` removed only spaces, not hyphens or the +91, 91 or 0 prefix.
+- **Change:** remove them before checking the 10 digits.
 
-## One thing I learned
+![Before](screenshots/before-c5.png)
+![After](screenshots/after-c5.png)
 
-Two or three sentences.
+Note: the page still shows prices 100 times too large (complaint C9), which is outside these three fixes.
